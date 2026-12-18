@@ -1,12 +1,13 @@
-cmake_minimum_required(VERSION 2.8.3)
+cmake_minimum_required(VERSION 3.16)
 project(youbot_description)
 
-find_package(catkin REQUIRED)
+find_package(ament_cmake REQUIRED)
 
-catkin_package(
-  CATKIN_DEPENDS
-)
+install(DIRECTORY meshes mujoco robots urdf DESTINATION share/${PROJECT_NAME})
 
-install(DIRECTORY controller meshes robots urdf
-        DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION})
+if(BUILD_TESTING)
+    find_package(ament_lint_auto REQUIRED)
+    ament_lint_auto_find_test_dependencies()
+endif()
 
+ament_package()

@@ -1,18 +1,32 @@
-<?xml version="1.0"?>
-<package>
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?><package format="3">
+
   <name>youbot_description</name>
-  <version>0.8.1</version>
+  <version>1.0.0</version>
   <description>Robot descriptions in form of URDF files and meshes</description>
 
-  <maintainer email="nowak@locomotec.com">Walter Nowak</maintainer>
-  <maintainer email="blumenthal@locomotec.com">Sebastian Blumenthal</maintainer>
+  <maintainer email="kittnablude@gmail.com">Grigorii Sizikov</maintainer>
 
   <license>GPLv3</license>
 
-  <!--url type="website">http://github.com/youbot/youbot_description</url-->
+  <url type="repository">https://github.com/rp-course-2026-2027/youbot_description</url>
 
-  <author email="frederik.hegger@h-brs.de">Frederik Heger</author> -->
+  <!-- original ROS 1 package -->
+  <author email="nowak@locomotec.com">Walter Nowak</author>
+  <author email="blumenthal@locomotec.com">Sebastian Blumenthal</author>
+  <author email="frederik.hegger@h-brs.de">Frederik Hegger</author>
+  <!-- ROS 2 port -->
+  <author email="kittnablude@gmail.com">Grigorii Sizikov</author>
 
-  <buildtool_depend>catkin</buildtool_depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>xacro</depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_cmake_xmllint</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
 
 </package>

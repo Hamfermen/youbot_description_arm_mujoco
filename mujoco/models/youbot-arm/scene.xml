@@ -1,0 +1,24 @@
+<!-- Scene for the KUKA youBot arm: the arm stands on a box representing the
+     platform; the arm frame arm_link_0 is at the world origin, the floor 0.15 m below. -->
+<mujoco model="youbot_arm_scene">
+  <include file="youbot_arm.xml"/>
+
+  <option timestep="0.001" integrator="implicitfast"/>
+
+  <visual>
+    <global azimuth="135" elevation="-20" offwidth="1920" offheight="1080"/>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.86 0.90 0.95" rgb2="0.55 0.62 0.72" width="512" height="512"/>
+    <texture type="2d" name="grid" builtin="checker" rgb1="0.82 0.84 0.86" rgb2="0.74 0.76 0.78" width="300" height="300"/>
+    <material name="grid" texture="grid" texrepeat="8 8" reflectance="0.05"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.5 -0.5 1.5" dir="-0.3 0.3 -1" diffuse="0.6 0.6 0.6"/>
+    <geom name="floor" type="plane" pos="0 0 -0.15" size="2 2 0.05" material="grid" contype="1" conaffinity="2"/>
+    <geom name="platform" type="box" pos="-0.12 0 -0.08" size="0.29 0.19 0.07" rgba="0.95 0.55 0.1 1" contype="1" conaffinity="2"/>
+  </worldbody>
+</mujoco>
